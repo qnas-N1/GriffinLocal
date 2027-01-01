@@ -47,6 +47,14 @@ Griffin Local — клиентский мод для Fabric. В инвентар
 
 Модель видишь только ты. Внешность других игроков остаётся прежней. На сервер ничего устанавливать не нужно. Броня, плащ и элитры скрыты на модели Питера, а предметы в руках видны. Экипировка работает как обычно. Хитбокс и вид от первого лица не меняются.
 
+## Versions / Версии
+
+| Release / Релиз | Menu / Меню | Switch model / Переключение модели |
+| --- | --- | --- |
+| [1.1.1](https://github.com/steamdana268-debug/GriffinLocal/releases/tag/v1.1.1) | F12 | Menu only / Только в меню |
+| [1.1.0](https://github.com/steamdana268-debug/GriffinLocal/releases/tag/v1.1.0) | F8 | Menu or F7 / В меню или по F7 |
+| [1.0.0](https://github.com/steamdana268-debug/GriffinLocal/releases/tag/v1.0.0) | — | F7 |
+
 ## Build / Сборка
 
 Use JDK 25 to build. The mod runs on Java 21.<br>
@@ -59,4 +67,15 @@ Use JDK 25 to build. The mod runs on Java 21.<br>
 
 Output / Готовый JAR — `build/libs/`.
 
-*Unofficial fan project. Неофициальный фанатский проект.*
+## Contributors / Участники
+
+- [steamdana268-debug](https://github.com/steamdana268-debug) — project author and maintainer / автор проекта.
+- OpenAI Codex — AI coding assistant / ИИ-помощник по разработке.
+
+[Contributions / Вклад участников](CONTRIBUTORS.md)
+
+## License / Лицензия
+
+The original code and documentation are available under the [MIT License](LICENSE). This unofficial fan project grants no rights to third-party characters, trademarks or assets.
+
+На оригинальный код и документацию распространяется [лицензия MIT](LICENSE). Этот неофициальный фанатский проект не предоставляет прав на чужих персонажей, товарные знаки и материалы.
