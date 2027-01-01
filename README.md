@@ -2,7 +2,7 @@
 
 **Minecraft Java 1.21.4–1.21.11 · Fabric Loader 0.16.10+ · Java 21**
 
-[Download JAR / Скачать JAR](https://github.com/steamdana268-debug/GriffinLocal/releases/latest/download/GriffinLocal-1.21.4-1.21.11.jar) · [English](#english) · [Русский](#русский) · [Releases / Релизы](https://github.com/steamdana268-debug/GriffinLocal/releases)
+[Download JAR / Скачать JAR](https://github.com/qnas-N1/GriffinLocal/releases/latest/download/GriffinLocal-1.21.4-1.21.11.jar) · [English](#english) · [Русский](#русский) · [Releases / Релизы](https://github.com/qnas-N1/GriffinLocal/releases)
 
 Play as Peter Griffin on your own screen. Everyone else still sees your usual skin.
 
@@ -23,7 +23,7 @@ Griffin Local is a client-side Fabric mod that replaces your character with a cu
 ### Install and play
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for your Minecraft version and close the game.
-2. Put [the mod JAR](https://github.com/steamdana268-debug/GriffinLocal/releases/latest/download/GriffinLocal-1.21.4-1.21.11.jar) in your game profile’s `mods` folder. Remove any older copy. Fabric API is optional.
+2. Put [the mod JAR](https://github.com/qnas-N1/GriffinLocal/releases/latest/download/GriffinLocal-1.21.4-1.21.11.jar) in your game profile’s `mods` folder. Remove any older copy. Fabric API is optional.
 3. Launch the Fabric profile and enter a world. Press **F5** twice from first person to see Peter from the front.
 4. Press **F12** to open **No menu**. Use **Модель** (Model) to switch between Peter and your regular skin. Click **Готово** (Done) or press **Esc** or **F12** to close the menu.
 
@@ -42,7 +42,7 @@ Griffin Local — клиентский мод для Fabric. В инвентар
 ### Установка и управление
 
 1. Установи [Fabric Loader](https://fabricmc.net/use/installer/) для своей версии Minecraft и закрой игру.
-2. Скачай [JAR мода](https://github.com/steamdana268-debug/GriffinLocal/releases/latest/download/GriffinLocal-1.21.4-1.21.11.jar) и положи его в папку `mods` своего профиля. Удали старую копию, если она есть. Fabric API устанавливать необязательно.
+2. Скачай [JAR мода](https://github.com/qnas-N1/GriffinLocal/releases/latest/download/GriffinLocal-1.21.4-1.21.11.jar) и положи его в папку `mods` своего профиля. Удали старую копию, если она есть. Fabric API устанавливать необязательно.
 3. Запусти профиль Fabric и зайди в мир. Чтобы увидеть Питера спереди, дважды нажми **F5** из вида от первого лица.
 4. Нажми **F12**, чтобы открыть **No menu**. Переключатель **«Модель»** возвращает обычный скин или включает Питера. Закрыть меню можно кнопкой **«Готово»**, клавишей **Esc** или **F12**.
 
@@ -58,10 +58,10 @@ Griffin Local — клиентский мод для Fabric. В инвентар
 
 | Release / Релиз | Menu / Меню | Switch model / Переключение модели |
 | --- | --- | --- |
-| [1.2.0](https://github.com/steamdana268-debug/GriffinLocal/releases/tag/v1.2.0) | F12 | Menu only / Только в меню |
-| [1.1.1](https://github.com/steamdana268-debug/GriffinLocal/releases/tag/v1.1.1) | F12 | Menu only / Только в меню |
-| [1.1.0](https://github.com/steamdana268-debug/GriffinLocal/releases/tag/v1.1.0) | F8 | Menu or F7 / В меню или по F7 |
-| [1.0.0](https://github.com/steamdana268-debug/GriffinLocal/releases/tag/v1.0.0) | — | F7 |
+| [1.2.0](https://github.com/qnas-N1/GriffinLocal/releases/tag/v1.2.0) | F12 | Menu only / Только в меню |
+| [1.1.1](https://github.com/qnas-N1/GriffinLocal/releases/tag/v1.1.1) | F12 | Menu only / Только в меню |
+| [1.1.0](https://github.com/qnas-N1/GriffinLocal/releases/tag/v1.1.0) | F8 | Menu or F7 / В меню или по F7 |
+| [1.0.0](https://github.com/qnas-N1/GriffinLocal/releases/tag/v1.0.0) | — | F7 |
 
 ## Build / Сборка
 
@@ -77,7 +77,7 @@ Output / Готовый JAR — `build/libs/`.
 
 ## Contributors / Участники
 
-- [steamdana268-debug](https://github.com/steamdana268-debug) — project author and maintainer / автор проекта.
+- [qnas-N1](https://github.com/qnas-N1) — project author and maintainer / автор проекта.
 - OpenAI Codex — AI coding assistant / ИИ-помощник по разработке.
 
 [Contributions / Вклад участников](CONTRIBUTORS.md)

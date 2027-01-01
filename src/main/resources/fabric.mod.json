@@ -4,7 +4,7 @@
   "version": "1.2.0",
   "name": "Griffin Local",
   "description": "Локальная 3D-модель Питера. Нажми F12, чтобы открыть No menu.",
-  "authors": ["steamdana268-debug"],
+  "authors": ["qnas-N1"],
   "license": "MIT",
   "environment": "client",
   "mixins": ["griffinlocal.mixins.json"],
