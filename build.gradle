@@ -2,7 +2,7 @@ plugins {
     id 'net.fabricmc.fabric-loom-remap' version '1.19.6'
 }
 group = 'local.griffin'
-version = '1.1.1'
+version = '1.2.0'
 base.archivesName = 'GriffinLocal-1.21.4-1.21.11'
 repositories { mavenCentral() }
 dependencies {

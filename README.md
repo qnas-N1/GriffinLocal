@@ -24,6 +24,8 @@ Griffin Local is a client-side Fabric mod that replaces your character with a cu
 3. Launch the Fabric profile and enter a world. Press **F5** twice from first person to see Peter from the front.
 4. Press **F12** to open **No menu**. Use **Модель** (Model) to switch between Peter and your regular skin. Click **Готово** (Done) or press **Esc** or **F12** to close the menu.
 
+**New in 1.2.0** — The world blurs only behind the rounded glass panel. A soft highlight follows your cursor along the top edge. The live preview, labels and sliding switch stay sharp. The [GLSL shaders](src/main/resources/assets/griffin/shaders) are included in the mod. If they cannot load, the menu falls back to Minecraft’s built-in background effect.
+
 The model starts enabled. The menu is in Russian and saves your choice in `config/griffinlocal.properties`.
 
 ### What changes in multiplayer?
@@ -41,6 +43,8 @@ Griffin Local — клиентский мод для Fabric. В инвентар
 3. Запусти профиль Fabric и зайди в мир. Чтобы увидеть Питера спереди, дважды нажми **F5** из вида от первого лица.
 4. Нажми **F12**, чтобы открыть **No menu**. Переключатель **«Модель»** возвращает обычный скин или включает Питера. Закрыть меню можно кнопкой **«Готово»**, клавишей **Esc** или **F12**.
 
+**Новое в 1.2.0** — Мир размывается только под стеклянной панелью со скруглёнными углами. Мягкий блик на верхней кромке следует за курсором. Предпросмотр персонажа, надписи и плавный переключатель остаются чёткими. [Шейдеры GLSL](src/main/resources/assets/griffin/shaders) уже внутри мода. Если они не загрузятся, меню использует стандартный фон Minecraft.
+
 При первом запуске модель включена. Меню на русском языке, выбор сохраняется в `config/griffinlocal.properties`.
 
 ### Что меняется на сервере?
@@ -51,6 +55,7 @@ Griffin Local — клиентский мод для Fabric. В инвентар
 
 | Release / Релиз | Menu / Меню | Switch model / Переключение модели |
 | --- | --- | --- |
+| [1.2.0](https://github.com/steamdana268-debug/GriffinLocal/releases/tag/v1.2.0) | F12 | Menu only / Только в меню |
 | [1.1.1](https://github.com/steamdana268-debug/GriffinLocal/releases/tag/v1.1.1) | F12 | Menu only / Только в меню |
 | [1.1.0](https://github.com/steamdana268-debug/GriffinLocal/releases/tag/v1.1.0) | F8 | Menu or F7 / В меню или по F7 |
 | [1.0.0](https://github.com/steamdana268-debug/GriffinLocal/releases/tag/v1.0.0) | — | F7 |
