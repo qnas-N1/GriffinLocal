@@ -9,8 +9,11 @@ Play as Peter Griffin on your own screen. Everyone else still sees your usual sk
 Играй за Питера Гриффина на своём экране. Остальные игроки по-прежнему видят твой обычный скин.
 
 <p align="center">
-  <img src="docs/images/peter.png" width="49%" alt="Peter Griffin in third person / Питер Гриффин от третьего лица">
-  <img src="docs/images/no-menu.png" width="49%" alt="No menu with the model enabled / Меню с включённой моделью">
+  <img src="docs/images/liquid-glass-day.png" width="100%" alt="No menu in daylight with the model enabled / Стеклянное меню днём с включённой моделью">
+</p>
+<p align="center">
+  <img src="docs/images/peter-grove.png" width="49%" alt="Peter Griffin in third person in a flowering grove / Питер Гриффин от третьего лица в цветущей роще">
+  <img src="docs/images/liquid-glass-night.png" width="49%" alt="No menu at night / Стеклянное меню ночью">
 </p>
 
 ## English
