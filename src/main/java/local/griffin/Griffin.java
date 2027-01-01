@@ -15,7 +15,7 @@ import java.util.Properties;
 public final class Griffin {
     public static final Identifier TEXTURE = Identifier.of("griffin", "textures/peter.png");
     private static final Path CONFIG = FabricLoader.getInstance().getConfigDir().resolve("griffinlocal.properties");
-    private static boolean enabled = true, prevModel;
+    private static boolean enabled = true, prevModel, prevMenu;
 
     static {
         if (Files.isRegularFile(CONFIG)) {
@@ -39,17 +39,24 @@ public final class Griffin {
 
     public static void tick(MinecraftClient client) {
         long window = client.getWindow().getHandle();
-        boolean modelKey = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_F7) == GLFW.GLFW_PRESS;
-        if (client.player != null && client.currentScreen == null && client.isWindowFocused()) {
-            if (modelKey && !prevModel) {
-                enabled = !enabled;
-                save(client, enabled ? "Питер Гриффин" : "Обычный скин");
+        boolean model = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_F7) == GLFW.GLFW_PRESS;
+        boolean menu = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_F8) == GLFW.GLFW_PRESS;
+        if (client.player != null && client.isWindowFocused()) {
+            if (menu && !prevMenu) {
+                if (client.currentScreen == null) client.setScreen(new NoMenu());
+                else if (client.currentScreen instanceof NoMenu open) open.close();
+            } else if (model && !prevModel) {
+                if (client.currentScreen == null) toggle(client);
+                else if (client.currentScreen instanceof NoMenu open) open.toggleModel();
             }
         }
-        prevModel = modelKey;
+        prevModel = model;
+        prevMenu = menu;
     }
 
-    private static void save(MinecraftClient client, String message) {
+    static void toggle(MinecraftClient client) {
+        enabled = !enabled;
+        String message = enabled ? "Питер Гриффин" : "Обычный скин";
         try {
             Files.writeString(CONFIG, "enabled=" + enabled + "\n");
         } catch (IOException e) {

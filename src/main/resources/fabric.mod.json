@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "griffinlocal",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Griffin Local",
-  "description": "Локальная 3D-модель Питера. F7 — переключить модель.",
+  "description": "Локальная 3D-модель Питера. F8 — No menu, F7 — переключить модель.",
   "environment": "client",
   "mixins": ["griffinlocal.mixins.json"],
   "depends": {
