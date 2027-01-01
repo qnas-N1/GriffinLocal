@@ -1,0 +1,62 @@
+# Griffin Local
+
+**Minecraft Java 1.21.4–1.21.11 · Fabric Loader 0.16.10+ · Java 21**
+
+[Download JAR / Скачать JAR](https://github.com/steamdana268-debug/GriffinLocal/releases/latest/download/GriffinLocal-1.21.4-1.21.11.jar) · [English](#english) · [Русский](#русский) · [Releases / Релизы](https://github.com/steamdana268-debug/GriffinLocal/releases)
+
+Play as Peter Griffin on your own screen. Everyone else still sees your usual skin.
+
+Играй за Питера Гриффина на своём экране. Остальные игроки по-прежнему видят твой обычный скин.
+
+<p align="center">
+  <img src="docs/images/peter.png" width="49%" alt="Peter Griffin in third person / Питер Гриффин от третьего лица">
+  <img src="docs/images/no-menu.png" width="49%" alt="No menu with the model enabled / Меню с включённой моделью">
+</p>
+
+## English
+
+Griffin Local is a client-side Fabric mod that replaces your character with a custom 3D Peter Griffin model in third person and in your inventory. His glasses, white shirt and green trousers move with the vanilla player animations.
+
+### Install and play
+
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for your Minecraft version and close the game.
+2. Put [the mod JAR](https://github.com/steamdana268-debug/GriffinLocal/releases/latest/download/GriffinLocal-1.21.4-1.21.11.jar) in your game profile’s `mods` folder. Remove any older copy. Fabric API is optional.
+3. Launch the Fabric profile and enter a world. Press **F5** twice from first person to see Peter from the front.
+4. Press **F12** to open **No menu**. Use **Модель** (Model) to switch between Peter and your regular skin. Click **Готово** (Done) or press **Esc** or **F12** to close the menu.
+
+The model starts enabled. The menu is in Russian and saves your choice in `config/griffinlocal.properties`.
+
+### What changes in multiplayer?
+
+Only your client draws the model. Other players keep their own appearances, and the server needs no mod. Your armor, cape and elytra are hidden on Peter, while held items stay visible. Equipment still works normally. Your hitbox and first-person view stay the same.
+
+## Русский
+
+Griffin Local — клиентский мод для Fabric. В инвентаре и от третьего лица вместо своего персонажа ты увидишь объёмного Питера Гриффина в очках, белой рубашке и зелёных брюках. Модель повторяет стандартные движения игрока.
+
+### Установка и управление
+
+1. Установи [Fabric Loader](https://fabricmc.net/use/installer/) для своей версии Minecraft и закрой игру.
+2. Скачай [JAR мода](https://github.com/steamdana268-debug/GriffinLocal/releases/latest/download/GriffinLocal-1.21.4-1.21.11.jar) и положи его в папку `mods` своего профиля. Удали старую копию, если она есть. Fabric API устанавливать необязательно.
+3. Запусти профиль Fabric и зайди в мир. Чтобы увидеть Питера спереди, дважды нажми **F5** из вида от первого лица.
+4. Нажми **F12**, чтобы открыть **No menu**. Переключатель **«Модель»** возвращает обычный скин или включает Питера. Закрыть меню можно кнопкой **«Готово»**, клавишей **Esc** или **F12**.
+
+При первом запуске модель включена. Меню на русском языке, выбор сохраняется в `config/griffinlocal.properties`.
+
+### Что меняется на сервере?
+
+Модель видишь только ты. Внешность других игроков остаётся прежней. На сервер ничего устанавливать не нужно. Броня, плащ и элитры скрыты на модели Питера, а предметы в руках видны. Экипировка работает как обычно. Хитбокс и вид от первого лица не меняются.
+
+## Build / Сборка
+
+Use JDK 25 to build. The mod runs on Java 21.<br>
+Для сборки используй JDK 25. Для игры достаточно Java 21.
+
+| Platform / Платформа | Command / Команда |
+| --- | --- |
+| Windows PowerShell | `.\gradlew.bat clean build` |
+| Linux / macOS | `./gradlew clean build` |
+
+Output / Готовый JAR — `build/libs/`.
+
+*Unofficial fan project. Неофициальный фанатский проект.*
