@@ -25,12 +25,17 @@ abstract class LivingRender {
     @Shadow protected EntityModel<?> model;
     @Unique private PeterModel griffin$peter;
 
+    @Unique private int griffin$outfit=-1;
+
     @Inject(method = {"method_4054", DEV_RENDER}, remap = false, at = @At("HEAD"))
     private void griffin$begin(CallbackInfo ci, @Local(argsOnly = true) LivingEntityRenderState state,
                                @Share("original") LocalRef<EntityModel<?>> saved) {
         if (!(state instanceof PlayerEntityRenderState player) || !(model instanceof PlayerEntityModel)
                 || !Griffin.matches(player)) return;
-        if (griffin$peter == null) griffin$peter = new PeterModel();
+        if (griffin$peter == null || griffin$outfit!=Griffin.style()) {
+            griffin$peter = new PeterModel();
+            griffin$outfit = Griffin.style();
+        }
         saved.set(model);
         model = griffin$peter;
         // Only the per-frame visual snapshot, never the equipment or inventory of the entity.

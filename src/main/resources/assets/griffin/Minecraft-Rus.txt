@@ -1,0 +1,7 @@
+Menu lettering rendered from Minecraft Rus by Baldionlyfont.
+https://fontstruct.com/fontstructions/show/2590208
+Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+
+The original font was used unmodified to render text with a shadow at four
+GUI scales. The JAR contains rendered labels only.

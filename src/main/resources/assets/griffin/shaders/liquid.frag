@@ -3,6 +3,7 @@
 uniform sampler2D source;
 uniform float scale;
 uniform vec2 light;
+uniform float transparency;
 in vec2 uv;
 out vec4 color;
 
@@ -37,7 +38,7 @@ void main() {
     scene = mix(vec3(luma),scene,1.14);
     // Neutral smoked glass. Compress very bright backgrounds under white lettering.
     vec3 tint = mix(vec3(0.19,0.245,0.325),vec3(0.07,0.105,0.165),local.y/174.0);
-    vec3 glass = mix(scene,tint,0.29 + 0.33*smoothstep(0.18,0.86,luma));
+    vec3 glass = mix(scene,tint,mix(0.93,0.035,transparency) + 0.22*transparency*smoothstep(0.18,0.86,luma));
     vec2 hotspot = (local-light) / vec2(105.0,62.0);
     float shine = exp(-dot(hotspot,hotspot));
     float top = exp(-max(local.y,0.0)/12.0);

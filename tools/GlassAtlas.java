@@ -4,12 +4,11 @@ import java.awt.geom.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 
-/** Rebuild with "java tools/GlassAtlas.java" from the project directory.
- *  Paint in logical GUI units at 4x resolution. No fonts are shipped. */
+/** Run "java tools/GlassAtlas.java" in the project directory.
+ *  Rasterize Minecraft Rus at each GUI scale to preserve square pixel edges. */
 class GlassAtlas {
-    static final int S=4;
-    static final BufferedImage atlas=new BufferedImage(320*S,384*S,BufferedImage.TYPE_INT_ARGB);
-    static final Graphics2D g=atlas.createGraphics();
+    static Font minecraftRus;
+    static Graphics2D g;
     static Color col(int value) { return new Color(value,true); }
     static Color white(int alpha) { return new Color(255,255,255,alpha); }
     static Shape round(double x,double y,double w,double h,double r) {
@@ -31,14 +30,21 @@ class GlassAtlas {
     static Paint grad(float top,float bottom,int a,int b){
         return new GradientPaint(0,top,col(a),0,bottom,col(b));
     }
-    static void label(String s,float x,float mid,float size,boolean bold,boolean center,int color) {
-        Font f=new Font(bold?"Segoe UI Semibold":"Segoe UI",Font.PLAIN,12).deriveFont(size);
-        if (f.getFamily().equals("Dialog")) f=new Font("SansSerif",bold?Font.BOLD:Font.PLAIN,12).deriveFont(size);
-        g.setFont(f);
-        float left=x-(center?(float)f.getStringBounds(s,g.getFontRenderContext()).getWidth()/2:0);
-        float base=mid+size*.335f;
-        g.setColor(col(0x39001124));g.drawString(s,left,base+.65f);
-        g.setColor(col(color));g.drawString(s,left,base);
+    static void label(String s,float x,float mid,float size,float maxWidth,boolean center,int color) {
+        if (minecraftRus.canDisplayUpTo(s) != -1) throw new IllegalArgumentException("Missing glyph in "+s);
+        Font f=minecraftRus.deriveFont(size);
+        Shape text=f.createGlyphVector(g.getFontRenderContext(),s.toCharArray()).getOutline();
+        Rectangle2D bounds=text.getBounds2D();
+        if(bounds.getWidth()>maxWidth) throw new IllegalArgumentException("Label too wide: "+s+" "+bounds);
+        var t=g.getTransform();
+        g.translate(x-(center?bounds.getCenterX():bounds.getMinX()),mid-bounds.getCenterY());
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_OFF);
+        g.translate(1,1);
+        fill(text,col(0x88081729));
+        g.translate(-1,-1);
+        fill(text,col(color));
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setTransform(t);
     }
     static void glass(float x,float y,float w,float h,float r,int top,int bottom,boolean bright){
         Shape lens=round(x,y,w,h,r);
@@ -53,48 +59,58 @@ class GlassAtlas {
                 new float[]{0,.36f,.76f,1},new Color[]{white(bright?226:167),white(55),white(35),white(bright?141:95)}),.66f);
     }
     static void panel(){
-        g.translate(16,14);
-        // A continuous wire-frame glasses mark.
         Color ice=col(0xF1FFFFFF);
         for(int x:new int[]{19,32}) line(new Ellipse2D.Float(x,16,9.7f,9.7f),ice,1.55f);
         line(new QuadCurve2D.Float(28.9f,20,30.4f,18.8f,32.1f,20),ice,1.45f);
         line(new Line2D.Float(17.5f,19.5f,19.2f,19.5f),ice,1.5f);
         line(new Line2D.Float(41.8f,19.5f,43.5f,19.5f),ice,1.5f);
-        label("No menu",50,20,15,true,false,0xFFFFFFFF);
-        glass(235,11,36,19,9.5f,0x20FFFFFF,0x14FFFFFF,false);
-        label("F12",253,20.3f,10,true,true,0xFFF6FCFF);
-        glass(14,42,112,118,20,0x1DFFFFFF,0x149FD8FF,false);
-        g.setClip(round(14,42,112,118,20));
-        glow(67,95,77,73,col(0x1DC2E8FF));
-        glow(70,145,62,17,col(0x237DB7FD));
-        glow(70,146,42,6,col(0x82081529));
-        g.setClip(null);
-        g.translate(-16,-14);
+        label("No menu",49,20,14,88,false,0xFFFFFFFF);
+        glass(239,11,33,19,9.5f,0x20FFFFFF,0x14FFFFFF,false);
+        label("F12",255,20,9,29,true,0xFFF6FCFF);
+        for(int i=0;i<2;i++){
+            int x=i*144;
+            glass(x+6,47,132,26,13,i==0?0x25FFFFFF:0x4DFFFFFF,0x28173045,false);
+            glass(x+6,79,132,26,13,i==0?0xE93392FF:0xFF57ACFF,0xF01767DE,true);
+            glass(i*40+3,111,34,18,9,i==0?0xFF61718A:0xFF23C775,i==0?0xFF40516A:0xFF2AD481,false);
+            glass(i*60+2,134,56,19,9.5f,i==0?0x25FFFFFF:0x60FFFFFF,0x26152D4E,false);
+            glass(i*34+122,134,30,19,9.5f,i==0?0x25FFFFFF:0x60FFFFFF,0x26152D4E,false);
+            int side=i==0?-1:1, cx=115+14*i;
+            line(new Line2D.Float(cx-side,116,cx+2*side,119.5f),ice,1.55f);
+            line(new Line2D.Float(cx+2*side,119.5f,cx-side,123),ice,1.55f);
+        }
+        fill(round(83,113,14,14,7),grad(113,127,0xFFFFFFFF,0xFFE5F1FF));
+        fill(round(143,115,10,10,5),white(255));
+        for(int i=0;i<11;i++) label(i==10?"%":""+i,4+i*9,170,9,9,true,0xFFFFFFFF);
+        String[][] labels={
+            {"Питер Гриффин","Peter Griffin"},{"Обычный скин","Normal skin"},
+            {"Модель","Model"},{"Классика","Classic"},{"Смокинг","Tuxedo"},{"Худи","Hoodie"},
+            {"Готово","Done"},{"Стекло","Glass"},{"Облик","Style"},{"RU","EN"},
+            {"Прозрачность","Transparency"},{"Размытие","Blur"},
+            {"Обновления","Check updates"},{"Проверка...","Checking..."},
+            {"Версия свежая","Up to date"},{"Открыть GitHub","Open GitHub"},{"Повторить","Try again"},
+            {"Только для тебя","Only you see this"},{"Гардероб","Wardrobe"},{"360°","360°"}
+        };
+        for(int lang=0;lang<2;lang++)for(int i=0;i<labels.length;i++){
+            float size=switch(i){case 0,1->13;case 2,3,4,5,6->11;case 7,8,9,10,11,17,18,19->9;default->10;};
+            label(labels[i][lang],lang*160+80,200+16*i,size,145,true,i==17||i==18?0xFFDEEEFF:0xFFFFFFFF);
+        }
     }
-    static void controls(int x,boolean hot){
-        label(hot?"Обычный скин":"Питер Гриффин",x+6,218,14.5f,true,false,0xFFFFFFFF);
-        label("Видно только тебе",x+6,235,10.5f,false,false,0xF9E4F1FF);
-        glass(x+6,252,132,31,15.5f,hot?0x40FFFFFF:0x18FFFFFF,hot?0x26E2F6FF:0x10173045,false);
-        label("Модель",x+19,267,11.5f,true,false,0xFFFFFFFF);
-        for(int j=6;j>0;j--) line(round(x+6,298,132,31,15.5f),col(0x0A002451),j*1.55f);
-        glass(x+6,295,132,31,15.5f,hot?0xED499BFF:0xD92187FF,hot?0xE42780FF:0xE61166EF,true);
-        label("Готово",x+72,310,12.3f,true,true,0xFFFFFFFF);
-    }
-    static void track(int x,boolean on){
-        glass(x+3,340,38,22,11,on?0xFF23BE70:0x89536175,on?0xFF2AD481:0x91778391,false);
-    }
+
     public static void main(String[] args) throws Exception {
+        minecraftRus=Font.createFont(Font.TRUETYPE_FONT,new File("tools/minecraft-rus/minecraft-rus.ttf"));
+        for(int scale=1;scale<=4;scale++) generate(scale);
+    }
+    static void generate(int S) throws Exception {
+        var atlas=new BufferedImage(320*S,512*S,BufferedImage.TYPE_INT_ARGB);
+        g=atlas.createGraphics();
         g.scale(S,S);
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         g.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS,RenderingHints.VALUE_FRACTIONALMETRICS_ON);
         g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL,RenderingHints.VALUE_STROKE_PURE);
-        panel(); controls(0,false); controls(144,true); track(0,false);track(44,true);
-        for(int j=1;j<6;j++) line(round(92,343,18,18,9),col(0x13000920),j*.9f);
-        fill(round(92,342,18,18,9),grad(342,360,0xFFFFFFFF,0xFFE5F1FF));
-        line(round(92,342,18,18,9),white(240),.65f);
-
+        panel();
         g.dispose();
-        ImageIO.write(atlas,"png",new File("src/main/resources/assets/griffin/textures/glass.png"));
+        String name=S==4?"glass.png":"glass-"+S+".png";
+        ImageIO.write(atlas,"png",new File("src/main/resources/assets/griffin/textures",name));
     }
 }

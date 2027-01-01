@@ -17,7 +17,7 @@ import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 
-/** A single filtered RGBA atlas. Coordinates are in GUI units at one fourth the PNG size. */
+/** Pick the atlas rasterized for this GUI scale so the pixel font stays sharp. */
 final class GlassTexture extends ReloadableTexture {
     private static final Identifier ID = Identifier.of("griffin", "textures/glass.png");
     private static final MethodHandle PIPELINE_DRAW = pipelineDraw();
@@ -45,21 +45,10 @@ final class GlassTexture extends ReloadableTexture {
         options.addProperty("blur", true);
         options.addProperty("clamp", true);
         var filter = TextureResourceMetadata.CODEC.parse(JsonOps.INSTANCE, options).getOrThrow();
-        try (var input = GlassTexture.class.getResourceAsStream("/assets/griffin/textures/glass.png")) {
+        String name = scale == 4 ? "glass.png" : "glass-"+scale+".png";
+        try (var input = GlassTexture.class.getResourceAsStream("/assets/griffin/textures/"+name)) {
             if (input == null) throw new IOException("Missing glass texture");
-            NativeImage source = NativeImage.read(input);
-            if (scale == 4) return new TextureContents(source, filter);
-            // Older GUI renderers force nearest filtering. Resample once at the physical GUI resolution.
-            try (source) {
-                NativeImage scaled = new NativeImage(320*scale,384*scale,false);
-                try {
-                    source.resizeSubRectTo(0,0,source.getWidth(),source.getHeight(),scaled);
-                    return new TextureContents(scaled, filter);
-                } catch (RuntimeException | Error error) {
-                    scaled.close();
-                    throw error;
-                }
-            }
+            return new TextureContents(NativeImage.read(input), filter);
         }
     }
 
@@ -81,7 +70,7 @@ final class GlassTexture extends ReloadableTexture {
     }
 
     static void paint(DrawContext c, int x, int y, int u, int v, int w, int h, int alpha) {
-        paint(c,ID,x,y,u,v,w,h,320,384,alpha);
+        paint(c,ID,x,y,u,v,w,h,320,512,alpha);
     }
 
     static void paint(DrawContext c, Identifier id, int x, int y, int u, int v,

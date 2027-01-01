@@ -27,7 +27,7 @@ final class GlassPass implements AutoCloseable {
             GL_STENCIL_TEST, GL_FRAMEBUFFER_SRGB, GL_RASTERIZER_DISCARD };
     private final int[] viewport = new int[4];
     private final boolean[] enabled = new boolean[CAPS.length];
-    private int vao, readFbo, drawFbo, a, b, blur, liquid, axis, scaleLoc, lightLoc;
+    private int vao, readFbo, drawFbo, a, b, blur, liquid, axis, tintLoc, scaleLoc, lightLoc;
     private int lastScale;
     private Method mainColor, texture, glId;
 
@@ -94,6 +94,7 @@ final class GlassPass implements AutoCloseable {
             liquid = program(vertex,"liquid.frag");
         } finally { glDeleteShader(vertex); }
         axis = glGetUniformLocation(blur,"axis");
+        tintLoc = glGetUniformLocation(liquid,"transparency");
         scaleLoc = glGetUniformLocation(liquid,"scale");
         lightLoc = glGetUniformLocation(liquid,"light");
         readFbo = glGenFramebuffers();
@@ -139,7 +140,7 @@ final class GlassPass implements AutoCloseable {
         glDrawArrays(GL_TRIANGLES,0,3);
     }
 
-    void draw(DrawContext context, int x, int y, float lightX, float lightY) {
+    void draw(DrawContext context, int x, int y, float lightX, float lightY, int alpha) {
         var client = MinecraftClient.getInstance();
         var fb = client.getFramebuffer();
         var manager = client.getTextureManager();
@@ -182,13 +183,17 @@ final class GlassPass implements AutoCloseable {
                 int top = fb.textureHeight-(y-14)*scale;
                 glBlitFramebuffer(left,top,left+W*scale,top-H*scale,0,0,W,H,GL_COLOR_BUFFER_BIT,GL_LINEAR);
                 glViewport(0,0,W,H);
-                glUseProgram(blur);
-                glUniform2f(axis,1f/W,0);
-                pass(a,b);
-                glUniform2f(axis,0,1f/H);
-                pass(b,a);
+                if(Griffin.blur>0) {
+                    float radius=Griffin.blur/70f;
+                    glUseProgram(blur);
+                    glUniform2f(axis,radius/W,0);
+                    pass(a,b);
+                    glUniform2f(axis,0,radius/H);
+                    pass(b,a);
+                }
                 glViewport(0,0,W*scale,H*scale);
                 glUseProgram(liquid);
+                glUniform1f(tintLoc,Griffin.transparency/100f);
                 glUniform1f(scaleLoc,scale);
                 glUniform2f(lightLoc,lightX,lightY);
                 pass(a,dst);
@@ -205,7 +210,7 @@ final class GlassPass implements AutoCloseable {
                 for (int i=0;i<CAPS.length;i++) if (enabled[i]) glEnable(CAPS[i]);
             }
         }
-        GlassTexture.paint(context,PANEL,x-16,y-14,0,0,W,H,W,H,255);
+        GlassTexture.paint(context,PANEL,x-16,y-14,0,0,W,H,W,H,alpha);
     }
 
     @Override public void close() {
